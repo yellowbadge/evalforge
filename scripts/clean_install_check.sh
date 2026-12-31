@@ -27,7 +27,9 @@ SDIST=$(ls "$DIST"/*.tar.gz)
 
 # The sdist is extracted to obtain the examples and, for the sdist leg, the tests.
 mkdir "$RUN/sdist-src"
-tar -xzf "$SDIST" -C "$RUN/sdist-src" --strip-components=1
+# Run tar from the artifact directory with a relative name: on Windows a drive letter such as
+# "D:" in the archive argument is read as a remote host by tar.
+(cd "$(dirname "$SDIST")" && tar -xzf "$(basename "$SDIST")" -C "$RUN/sdist-src" --strip-components=1)
 
 uv venv -q "$RUN/venv" --python "$PYV"
 if [ -d "$RUN/venv/Scripts" ]; then BIN="$RUN/venv/Scripts"; EXE=".exe"; else BIN="$RUN/venv/bin"; EXE=""; fi
