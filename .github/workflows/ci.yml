@@ -128,9 +128,15 @@ jobs:
         with:
           version: "0.13.6"
       - name: Clean install, offline demos and (sdist) installed-package tests
+        # Paths come from the environment, not from YAML interpolation, so Windows backslashes are
+        # passed to the Python harness unchanged. The harness runs on the matrix Python version.
+        env:
+          MATRIX_PYTHON: ${{ matrix.python }}
+          MATRIX_KIND: ${{ matrix.kind }}
         run: |
-          bash scripts/clean_install_check.sh "$GITHUB_WORKSPACE" "${{ matrix.python }}" "${{ matrix.kind }}" \
-            "${{ runner.temp }}/artifacts" "${{ runner.temp }}/run-${{ matrix.kind }}-${{ matrix.python }}"
+          uv run --no-project --python "$MATRIX_PYTHON" python scripts/clean_install_check.py \
+            --repo "$GITHUB_WORKSPACE" --python "$MATRIX_PYTHON" --kind "$MATRIX_KIND" \
+            --dist "$RUNNER_TEMP/artifacts/dist" --run "$RUNNER_TEMP/run-$MATRIX_KIND-$MATRIX_PYTHON"
 
   example-workflow:
     name: example workflow commands (TST-E2E-003)
