@@ -12,6 +12,8 @@ MAX_DATASET_BYTES: Final = 50 * 1024 * 1024
 MAX_CASES: Final = 100_000
 MAX_LINE_BYTES: Final = 1024 * 1024
 MAX_JSON_DEPTH: Final = 64
+# TRD-223: total JSON nodes per dataset (values, keys, containers). Provisional until measured.
+MAX_JSON_NODES: Final = 1_500_000
 MAX_STRING_BYTES: Final = 1024 * 1024
 MAX_TAGS: Final = 32
 MAX_TAG_CHARS: Final = 64
@@ -22,6 +24,8 @@ MAX_EVALUATOR_NAME_CHARS: Final = 64
 MAX_EVALUATOR_MESSAGE_CHARS: Final = 500
 MAX_EVALUATOR_DETAILS_BYTES: Final = 16 * 1024
 MAX_REGEX_CHARS: Final = 512
+# RR-03: a regex match runs in a child process and is abandoned after this many seconds (proposed).
+REGEX_TIMEOUT_SECONDS: Final = 1.0
 MAX_REQUIRED_PATHS: Final = 32
 MAX_PATH_CHARS: Final = 256
 

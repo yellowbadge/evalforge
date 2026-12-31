@@ -32,3 +32,7 @@ Each risk needs a decision. Leave a risk open until it is decided.
 
 Release (Milestone 16) cannot proceed while any row is blank. RR-02 and RR-01 are rated High; the owner should decide
 them explicitly.
+
+---
+
+**Addendum 2026-12-31 (current status; the text above is historical):** RR-08 'audit not yet in CI' is stale: pip-audit runs in CI and passed locally on 2026-12-31 after a filelock upgrade. RR-03 now has a bounded implementation (`docs/REGEX_REVIEW.md` §6). All acceptance fields remain blank; see `docs/RELEASE_STATUS_2026-12-31.md` §9.

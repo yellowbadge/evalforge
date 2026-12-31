@@ -46,6 +46,7 @@ class DatasetLimits:
     max_cases: int = limits.MAX_CASES
     max_line_bytes: int = limits.MAX_LINE_BYTES
     max_depth: int = limits.MAX_JSON_DEPTH
+    max_nodes: int = limits.MAX_JSON_NODES
     max_errors: int = limits.MAX_VALIDATION_ERRORS
 
 
@@ -144,16 +145,27 @@ def _no_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
-def _max_nesting(text: str) -> int:
-    """Return the deepest bracket nesting outside JSON strings, without recursion.
+_STRUCTURAL: Final = frozenset(",:]}[{")
+
+
+def _prescan(text: str) -> tuple[int, int]:
+    """Return ``(deepest_nesting, node_count)`` for JSON text, without building any objects.
+
+    One character pass, outside JSON strings only (escapes respected, so escaped quotes and
+    delimiters inside strings are not counted). Nodes are: every container (``[`` or ``{``),
+    every string (object keys and string values), and every bare token (numbers, ``true``,
+    ``false``, ``null``). Commas, colons, closing brackets and whitespace are not nodes.
 
     The standard ``json`` module recurses on nested input and raises ``RecursionError`` on very
-    deep documents, so this pre-scan runs first (TRD-034; TST-MF-003).
+    deep documents, so the depth half runs first (TRD-034; TST-MF-003). The node half bounds
+    memory before ``json.loads`` allocates anything (TRD-223).
     """
     depth = 0
     deepest = 0
+    nodes = 0
     in_string = False
     escaped = False
+    in_literal = False
     for char in text:
         if in_string:
             if escaped:
@@ -162,14 +174,39 @@ def _max_nesting(text: str) -> int:
                 escaped = True
             elif char == '"':
                 in_string = False
-        elif char == '"':
+            continue
+        if char == '"':
             in_string = True
+            in_literal = False
+            nodes += 1
         elif char in "[{":
             depth += 1
             deepest = max(deepest, depth)
+            nodes += 1
+            in_literal = False
         elif char in "]}":
             depth -= 1
-    return deepest
+            in_literal = False
+        elif char in _STRUCTURAL or char.isspace():
+            in_literal = False
+        elif not in_literal:
+            in_literal = True
+            nodes += 1
+    return deepest, nodes
+
+
+@dataclass(slots=True)
+class _NodeBudget:
+    """Running node total for one dataset (shared across JSONL lines)."""
+
+    limit: int
+    used: int = 0
+
+    def would_exceed(self, nodes: int) -> bool:
+        return self.used + nodes > self.limit
+
+    def spend(self, nodes: int) -> None:
+        self.used += nodes
 
 
 def _decode(data: bytes) -> tuple[str | None, int, str]:
@@ -260,23 +297,33 @@ def _parse_record(
     seen: dict[str, str],
     collector: _Collector,
     lim: DatasetLimits,
-) -> None:
-    """Parse one JSONL record (one line of text)."""
-    if _max_nesting(text) > lim.max_depth:
+    budget: _NodeBudget,
+) -> bool:
+    """Parse one JSONL record (one line of text). Returns False when the node budget is spent."""
+    deepest, nodes = _prescan(text)
+    if deepest > lim.max_depth:
         collector.add(
             "DATASET_LIMIT_EXCEEDED", f"nesting exceeds {lim.max_depth} levels.", line=line
         )
-        return
+        return True
+    if budget.would_exceed(nodes):
+        collector.add(
+            "DATASET_LIMIT_EXCEEDED",
+            f"more than {budget.limit} JSON nodes in the dataset.",
+            line=line,
+        )
+        return False
+    budget.spend(nodes)
     try:
         value = json.loads(
             text, parse_constant=_reject_constant, object_pairs_hook=_no_duplicate_keys
         )
     except ValueError as exc:
         collector.add("DATASET_INVALID", f"invalid JSON: {exc}", line=line)
-        return
+        return True
     if not isinstance(value, dict):
         collector.add("DATASET_INVALID", "each record must be a JSON object.", line=line)
-        return
+        return True
     case = _case_from_mapping(value, collector=collector, prefix="", line=line)
     if case is not None:
         _accept_case(
@@ -288,11 +335,13 @@ def _parse_record(
             location=f"line {line}",
             line=line,
         )
+    return True
 
 
 def _parse_jsonl(body: bytes, collector: _Collector, lim: DatasetLimits) -> list[Case]:
     cases: list[Case] = []
     seen: dict[str, str] = {}
+    budget = _NodeBudget(limit=lim.max_nodes)
     for number, raw in enumerate(body.split(b"\n"), start=1):
         if collector.full:
             break
@@ -308,7 +357,11 @@ def _parse_jsonl(body: bytes, collector: _Collector, lim: DatasetLimits) -> list
         if text is None:
             collector.add("DATASET_ENCODING_INVALID", error_message, line=number)
             continue
-        _parse_record(text, line=number, cases=cases, seen=seen, collector=collector, lim=lim)
+        keep_going = _parse_record(
+            text, line=number, cases=cases, seen=seen, collector=collector, lim=lim, budget=budget
+        )
+        if not keep_going:
+            break
         if len(cases) > lim.max_cases:
             collector.add(
                 "DATASET_LIMIT_EXCEEDED", f"more than {lim.max_cases} cases.", line=number
@@ -322,8 +375,14 @@ def _parse_json(body: bytes, collector: _Collector, lim: DatasetLimits) -> list[
     if text is None:
         collector.add("DATASET_ENCODING_INVALID", error_message, line=error_line)
         return []
-    if _max_nesting(text) > lim.max_depth:
+    deepest, nodes = _prescan(text)
+    if deepest > lim.max_depth:
         collector.add("DATASET_LIMIT_EXCEEDED", f"nesting exceeds {lim.max_depth} levels.")
+        return []
+    if nodes > lim.max_nodes:
+        collector.add(
+            "DATASET_LIMIT_EXCEEDED", f"more than {lim.max_nodes} JSON nodes in the dataset."
+        )
         return []
     try:
         value = json.loads(

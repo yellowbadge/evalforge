@@ -146,3 +146,14 @@ code; the unmeasured performance targets; and the absence of model-based evaluat
 | Residual risks RR-01 to RR-08 accepted in writing | Blocked (reason: not accepted; `docs/RESIDUAL_RISK_ACCEPTANCE.md`) | — |
 | Release notes draft reviewed | Partly (evidence: draft in MILESTONE_16_RECORD; owner review pending) | — |
 | Decision request submitted | Done (evidence: MILESTONE_16_RECORD, "Decision request") | — |
+
+---
+
+**Addendum 2026-12-31 (current status; the text above is historical):** the suite now has 615 tests, all passing; see `docs/RELEASE_STATUS_2026-12-31.md` §2.
+
+**Addendum 2026-12-31 (final release-candidate pass; the text above is historical).** Current evidence is in
+`docs/RELEASE_STATUS_2026-12-31.md` section 15: 649 tests (source and installed-package from the sdist); node cap
+`MAX_JSON_NODES = 1,500,000` with a highest accepted peak of 424.2 MiB (JSON, depth 64, at the cap); regex guard with
+44 tests and the wait table in `docs/REGEX_REVIEW.md` §6.1; Node 24 action pins and the `package-matrix` CI job
+(local runs on macOS only); clean wheel and sdist installs on Python 3.11 and 3.13 (macOS); uv 0.13.6 lock check.
+Owner acceptances (RR-01 to RR-08, the TRD-223 capacity constraint, G-2, PVR and contacts) are not recorded as done.

@@ -95,3 +95,92 @@ process isolation after the MVP (PROCESS_ISOLATION_REASSESSMENT).
 - `tests/test_security.py::test_nested_repeat_patterns_are_refused_at_configuration`
 - `tests/test_security.py::test_ordinary_patterns_are_accepted`
 - `tests/test_security.py::test_rule_based_input_is_capped_before_matching`
+
+## 6. Implemented: bounded execution (option 2; recorded 2026-12-31)
+
+Decision: option 2 is implemented, using the standard library only (no runtime dependency).
+
+- **Design.** `src/evalforge/regex_guard.py` runs each match in a child interpreter
+  (`python -P -m evalforge._regex_worker`, `PYTHONPATH` set to the package root). The request is one JSON line; the
+  answer is one JSON line. The parent waits up to `limits.REGEX_TIMEOUT_SECONDS` (1.0 s, proposed). On timeout or any
+  protocol or worker failure the child is killed and its outcome is `TIMEOUT` or `FAILED`. Neither is a match.
+- **Result mapping.** `RuleBased` returns `ERROR` (`EVALUATOR_EXCEPTION`, detail `regex_timeout: true` or
+  `regex_worker_failed: true`). A `FAILED` outcome never yields `PASS` or `FAIL`.
+- **Cross-platform.** `subprocess`, threads and `Popen.kill` only. Not tested on Windows in this environment; the CI test
+  matrix (Ubuntu, macOS, Windows) is expected to run `tests/test_regex_guard.py` on all three; that run has not yet happened.
+- **Security invariant change.** The static test `test_no_unsafe_deserialisation_or_process_modules_in_source` forbade
+  `subprocess` in all of `src/`. It now allows `subprocess` only in `regex_guard.py`
+  (`test_subprocess_is_confined_to_the_regex_guard_and_never_uses_a_shell`), and forbids `shell=True` everywhere.
+- **Limits (not claimed as a sandbox).** The child is not restricted in memory, file system or network. A match in
+  progress consumes memory until it is killed. The deadline bounds the caller's wait and the child's life; it does
+  not bound what the child can read. Startup costs about 40 ms (measured, cold start). Per-call overhead is about 19 µs
+  for a short string (measured; in-process `re.search` is about 0.3 µs). One child serves one request at a time; calls
+  are serialised by a lock.
+
+### Evidence (2026-12-31, macOS 27.4, arm64, Python 3.12.13)
+
+- `tests/test_regex_guard.py`: 23 tests, passing on five consecutive runs.
+- Timeout: `(a|aa)+$` on 40 `a` characters followed by `!` returns `TIMEOUT` in 1.008 s with a 1.0 s deadline. The
+  child is killed (`worker.exited()`), and the next call starts a new child and returns the correct result.
+- Repeated requests: 300 calls reuse one child, with correct results.
+- Malformed requests (non-JSON, wrong types, invalid regex sent directly to the child) return `FAILED`; the child
+  survives and answers the next good request.
+- Child killed mid-session, worker module missing, interpreter missing: all return `FAILED`; the parent never reports
+  a match.
+- `RuleBased` integration: timeout is an `ERROR` with the marker; normal PASS and FAIL outcomes are unchanged.
+
+### Limitations that remain
+
+- RR-03 is closed as a mitigation for the regex rule's wait and runaway time. It is not a full target sandbox (out of
+  scope), and the nested-repeat guard in `config.py` remains as a first filter.
+- Acceptance of residual risk remains a founder decision. The acceptance fields in `RESIDUAL_RISK_ACCEPTANCE.md` stay
+  blank.
+
+### 6.1 Addendum 2026-12-31 (second pass; current status, earlier text kept above)
+
+The earlier §6 text is historical. Its test count (23), timing (1.008 s) and Python version (3.12) are superseded
+by the figures below. The 2026-12-31 audit found these gaps in the first implementation; each is now addressed:
+blocking stdin write without a deadline; lock wait without a deadline; start-up outside the deadline; unbounded
+answer line; teardown of up to 10 s; `atexit` close waiting without a bound.
+
+**Which waits are bounded (current `regex_guard.search`, timeout measured from entry)**
+
+| Wait | Bound | Behaviour on expiry |
+|---|---|---|
+| Shared lock (`_lock.acquire`) | remaining time to the deadline | `TIMEOUT` "another regular-expression check is running" |
+| Child start (`subprocess.Popen`) | **not** deadline-bounded; returns once the OS has executed the child (cold start with spawn measured at 42 ms) | start failure is `FAILED` "could not start the worker" |
+| Request write (writer thread) | remaining time to the deadline | `TIMEOUT` "the request could not be sent in time" |
+| Answer (reader thread and queue) | remaining time to the deadline | `TIMEOUT` "the regular expression did not finish" |
+| Answer line length | capped at 4096 characters (`readline` limit) | `FAILED` "the worker's answer was too long" |
+| Malformed or missing answer | immediate | `FAILED` |
+| Kill and reap (`kill`) | three waits, each `_TEARDOWN_SECONDS` = 2.0 s: child reap, writer join, reader join | not part of the deadline |
+| `close()` at exit (`atexit`) | lock wait 2.0 s; if the lock is held, the child is left to exit on EOF | no kill |
+
+Worst-case return after a deadline is therefore about 6 s of teardown, not 2 s; the earlier docstring under-stated it
+and has been corrected. The deadline itself covers the four rows above; it does not cover start-up or teardown.
+
+**Evidence (2026-12-31, macOS 27.4, arm64, Python 3.13 venv; Linux and Windows not run)**
+
+- `tests/test_regex_guard.py`: 44 tests, passing on three consecutive runs (about 5 s each), with no worker process
+  left afterwards.
+- New in this pass: `test_every_child_created_in_a_failing_call_is_reaped` (5 scenarios: catastrophic pattern,
+  child that never reads a 1.1 MB request, crash at start-up, garbage answer, oversized answer). It records each child
+  created and asserts that every one has exited and that `_current` is `None`.
+- Blocked write: a child that never reads a 1.1 MB request returns `TIMEOUT` within the deadline plus slack.
+- Catastrophic pattern: `(a|aa)+$` on 40 `a` characters then `!`, deadline 1.0 s: returns in 1.006 s (earlier run,
+  5 runs, 1.006 to 1.007 s).
+- Timing of a normal call (500 calls): median 39 µs, cold start with spawn 42 ms.
+- Parent exit with a live child (checked in three modes, child PID then `kill -0`): normal return, `os._exit` and
+  SIGKILL all leave the child gone within 1.5 s. The child exits on EOF of its stdin when the parent dies.
+- Lock contention: a second caller waiting for a held child returns `TIMEOUT` at its own deadline.
+
+**Limits that remain (precise, not a sandbox)**
+
+- Not measured on Linux or Windows in this environment. CI runs `tests/test_regex_guard.py` on Ubuntu, macOS and
+  Windows (test matrix) and the clean install matrix; those runs have not happened.
+- The child is not restricted in memory, file system or network. A deadline limits how long the caller waits and how
+  long the child lives; it does not limit what the child reads or allocates.
+- Start-up is outside the deadline (see the table). A child that is slow to start is bounded only by the OS.
+- Teardown can add up to about 6 s after the deadline in the worst case (three 2.0 s waits); typical teardown is
+  milliseconds.
+- Acceptance of residual risk remains a founder decision. `RESIDUAL_RISK_ACCEPTANCE.md` acceptance fields stay blank.

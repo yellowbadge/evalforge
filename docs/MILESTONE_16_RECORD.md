@@ -52,3 +52,7 @@ The release cannot proceed without your decisions on the blockers above. In part
 4. Authorise CI on a remote, and the secret-scan download.
 
 **Stop here. No publication step has been taken or is authorised.**
+
+---
+
+**Addendum 2026-12-31 (current status; the text above is historical):** blockers 4 and 5 are resolved; the release status and blocker matrix are in `docs/RELEASE_STATUS_2026-12-31.md`.

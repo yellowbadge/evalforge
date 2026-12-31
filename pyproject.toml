@@ -31,6 +31,7 @@ evalforge = "evalforge.cli:main"
 
 [dependency-groups]
 dev = [
+    "coverage==7.18.0",
     "mypy>=2.4.0,<3",
     "pip-audit>=2.10.1,<3",
     "pytest>=9.1.1,<10",
@@ -39,6 +40,19 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/evalforge"]
+
+[tool.hatch.build.targets.sdist]
+# Allowlist: only tracked project content. Local workspace files (ProductOS metadata, .env, run
+# data, caches, virtual environments) are never included. The planning files are committed and
+# public, and documents link to them, so they stay in the sdist (TST-DOC-005).
+only-include = [
+    "src", "tests", "examples", "docs", "scripts", ".github",
+    ".gitleaks.toml", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md",
+    "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "pyproject.toml", "uv.lock",
+    "CLAUDE.md", "IMPLEMENTATION_PLAN.md", "OPEN_DECISIONS.md", "DEVELOPMENT_TASKS.md",
+    "PLANNING_SUMMARY.md", "RESEARCH_NOTES.md", "RELEASE_CHECKLIST.md",
+]
+exclude = [".product-ide/", "product-ide.json", "sources.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

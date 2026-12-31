@@ -203,7 +203,7 @@ Requirements already cited by a test file are not repeated here. Evidence lists 
 | TRD-220 | Documented | docs/PERFORMANCE_MEASUREMENT.md: 10,000 cases validated in 0.10 s (one local run; target under 10 s). |
 | TRD-221 | Documented | docs/PERFORMANCE_MEASUREMENT.md: exact match on a 10 KiB output takes 0.033 ms per case (target under 1 ms). |
 | TRD-222 | Documented | docs/PERFORMANCE_MEASUREMENT.md: 0.033 ms per stored case (target under 5 ms). |
-| TRD-223 | Open | Measured: a 49 MiB file loads in 2.3 s and raises peak memory by about 304 MiB. The loader does not stream, and no budget is set. See docs/PERFORMANCE_MEASUREMENT.md. |
+| TRD-223 | Open | Measured: a 49 MiB file loads in 2.3 s and raises peak memory by about 304 MiB (2026-11-30). Current: total-node cap of 1,500,000 (`limits.MAX_JSON_NODES`), conditional on memory evidence. Highest accepted shape 424.2 MiB (below 512 MiB target); frozen shapes A and E rejected by the cap. Owner must accept the effective case capacity. See docs/PERFORMANCE_MEASUREMENT.md addendum and docs/RELEASE_STATUS_2026-12-31.md section 15. |
 | TRD-230 | Verified | test_builtin_fingerprint_is_stable_and_parameter_sensitive; test_rule_length_bounds_are_inclusive |
 | TRD-231 | Verified | test_quick_start_from_a_clean_environment; test_seeded_regression_pair_produces_the_expected_findings |
 | TRD-232 | Verified | test_quick_start_from_a_clean_environment |
