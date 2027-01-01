@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Access to the published JSON Schema files (PRD-F-025; TRD §10)."""
 

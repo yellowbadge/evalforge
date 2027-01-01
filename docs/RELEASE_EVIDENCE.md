@@ -127,8 +127,8 @@ with the missing part named.
 | Item | Status | Evidence or reason |
 |---|---|---|
 | CONTRIBUTING: DCO requirement; security rule; test requirements | Done (evidence: CONTRIBUTING.md). The enforcement method is proposed (OD-32); CI has not run it. | CONTRIBUTING.md |
-| CODE_OF_CONDUCT: text selected and attributed | Partly (evidence: Contributor Covenant 2.1, attributed. Enforcement contact is a placeholder.) | CODE_OF_CONDUCT.md; OD-17 |
-| SECURITY.md: reporting channel defined and published | Blocked (reason: the channel is not set; OD-20) | SECURITY.md |
+| CODE_OF_CONDUCT: text selected and attributed | Done 2027-01-01 (evidence: Contributor Covenant 2.1, attributed; enforcement contact approved by owner) | CODE_OF_CONDUCT.md; OD-17 |
+| SECURITY.md: reporting channel defined and published | Done 2027-01-01 (evidence: GitHub private vulnerability reporting enabled, verified `enabled: true`) | SECURITY.md; OD-20 |
 | Issue and pull-request templates | Not started (proposed; optional) | — |
 
 ## 12. Known limitations
@@ -146,3 +146,14 @@ code; the unmeasured performance targets; and the absence of model-based evaluat
 | Residual risks RR-01 to RR-08 accepted in writing | Blocked (reason: not accepted; `docs/RESIDUAL_RISK_ACCEPTANCE.md`) | — |
 | Release notes draft reviewed | Partly (evidence: draft in MILESTONE_16_RECORD; owner review pending) | — |
 | Decision request submitted | Done (evidence: MILESTONE_16_RECORD, "Decision request") | — |
+
+---
+
+**Addendum 2026-12-31 (current status; the text above is historical):** the suite now has 615 tests, all passing; see `docs/RELEASE_STATUS_2026-12-31.md` §2.
+
+**Addendum 2026-12-31 (final release-candidate pass; the text above is historical).** Current evidence is in
+`docs/RELEASE_STATUS_2026-12-31.md` section 15: 649 tests (source and installed-package from the sdist); node cap
+`MAX_JSON_NODES = 1,500,000` with a highest accepted peak of 424.2 MiB (JSON, depth 64, at the cap); regex guard with
+44 tests and the wait table in `docs/REGEX_REVIEW.md` §6.1; Node 24 action pins and the `package-matrix` CI job
+(local runs on macOS only); clean wheel and sdist installs on Python 3.11 and 3.13 (macOS); uv 0.13.6 lock check.
+Owner acceptances (RR-01 to RR-08, the TRD-223 capacity constraint, G-2, PVR and contacts) are not recorded as done.

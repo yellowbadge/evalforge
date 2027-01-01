@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Loading custom evaluators from ``module:attribute`` references (TRD-080, TRD-085, TRD §10.3).
 

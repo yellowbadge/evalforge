@@ -42,3 +42,26 @@ Consequences:
   collide with that project if both were installed in one environment.
 - This needs an **owner decision** (OD-10). It is not decided here. Local development under the
   provisional name is permitted, as approved. Nothing will be published under this name.
+
+## G-1 records added 2026-12-31 (M16 corrective pass)
+
+| Item | Version | Licence | Source and date checked | Use | Status |
+|---|---|---|---|---|---|
+| coverage | 7.18.0 (not 7.18.1: uploaded 2026-12-27, under the 14-day rule) | Apache-2.0 | PyPI; uploaded 2026-11-29 | dev group only; `coverage run --branch` | Pinned `==7.18.0` |
+| filelock (transitive, via pip-audit[filecache] -> cachecontrol) | 4.2.4 -> 4.6.1 | not stated in PyPI metadata (licence field and classifiers empty); not verified | PyPI; 4.6.1 uploaded 2026-12-15 | dev only; upgraded because pip-audit reported 30 advisories for 4.2.4 (fixed in 4.2.12 / 4.3.0) | Lock updated; `pip-audit` exit 0 |
+
+Notes: the uv used for these checks is 0.11.10; the project records 0.13.6 (CI pin). The lock was regenerated with `uv lock`
+without a cutoff after the upgrade, so `uv lock --check` passes.
+
+**Addendum 2026-12-31 (uv version check, final release-candidate pass).** The project pins uv 0.13.6 in CI and the
+lock was created with it. The local uv is 0.11.10. Checked without changing the pin:
+
+- PyPI metadata for uv 0.13.6: not yanked; the macOS arm64 wheel's sha256 is
+  `51361029b7cf91185d0092c4b356d110b4ad629e9cb11593f1e006ac72a72ca9`.
+- `uvx --from uv==0.13.6 uv lock --check`: passes, so the lock is unchanged.
+- `uv sync --locked` and `uv run --locked pytest` under uv 0.13.6, in a separate environment outside the repository:
+  649 passed.
+- Local uv 0.11.10: `uv lock --check` passes.
+
+Conclusion: the lock is reproducible under both versions. The pin remains 0.13.6 in CI. Local 0.11.10 is a recorded
+difference, not a blocker.

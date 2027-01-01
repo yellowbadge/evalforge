@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Run persistence (TRD §7; ARTIFACT_INTEGRITY; DATA_HANDLING §9; EXECUTION_PLAN §4.3).
 

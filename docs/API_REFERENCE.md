@@ -48,6 +48,16 @@ EvaluatorResult.inconclusive(reason_code, message, *, name="custom")
 EvaluatorResult.skipped(reason_code, message, *, name="custom")
 ```
 
+**Class rules (D-7, approved 2026-12-31).** An evaluator may be named by a class: the class is instantiated once with
+no arguments, and the instance carries the evaluator's name, version and interface. A target may not be a class: a
+class called with case input would construct an object rather than run the target, so `Target` accepts a function or
+an instance. Both rules are as implemented; they are documented here, not changed.
+
+**RuleBased regex (RR-03).** Each regex match runs in a child Python process with a deadline of
+`REGEX_TIMEOUT_SECONDS` (1 second). A match that does not finish, or a child that fails, gives an `ERROR` result
+(`EVALUATOR_EXCEPTION` with `regex_timeout` or `regex_worker_failed` in the details), never a `PASS` or `FAIL`. See
+`docs/REGEX_REVIEW.md` §6. The deadline is a bound on the caller's wait and on the child's lifetime, not a sandbox.
+
 The factories' `name` is replaced by the configured name when the custom evaluator is loaded. Reason codes must be
 registered (`evalforge.errors.REASON_CODES`).
 

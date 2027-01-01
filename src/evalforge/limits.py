@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Size and count limits (TRD §4.2, §5.6; DATA_MODELS §4.1).
 
@@ -12,6 +12,10 @@ MAX_DATASET_BYTES: Final = 50 * 1024 * 1024
 MAX_CASES: Final = 100_000
 MAX_LINE_BYTES: Final = 1024 * 1024
 MAX_JSON_DEPTH: Final = 64
+# TRD-223: total JSON nodes per dataset (values, keys, containers).
+# Accepted for 0.1.0a1 by the owner (2027-01-01). Measured: docs/PERFORMANCE_MEASUREMENT.md.
+# This is a complexity limit, not a runtime memory guarantee.
+MAX_JSON_NODES: Final = 1_500_000
 MAX_STRING_BYTES: Final = 1024 * 1024
 MAX_TAGS: Final = 32
 MAX_TAG_CHARS: Final = 64
@@ -22,6 +26,8 @@ MAX_EVALUATOR_NAME_CHARS: Final = 64
 MAX_EVALUATOR_MESSAGE_CHARS: Final = 500
 MAX_EVALUATOR_DETAILS_BYTES: Final = 16 * 1024
 MAX_REGEX_CHARS: Final = 512
+# RR-03: a regex match runs in a child process and is abandoned after this many seconds (proposed).
+REGEX_TIMEOUT_SECONDS: Final = 1.0
 MAX_REQUIRED_PATHS: Final = 32
 MAX_PATH_CHARS: Final = 256
 

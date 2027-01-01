@@ -20,9 +20,9 @@ No version has been released. This section will list supported versions at first
 
 ## 3. Reporting a vulnerability
 
-**Reporting channel: to be defined (OD-20).** No contact address is published in this
-planning phase. Do not report vulnerabilities in public issues until a private channel
-is defined. The approved channel will be added here and in the README.
+**Reporting channel: GitHub private vulnerability reporting (OD-20, resolved 2027-01-01).** It is enabled and verified
+on the repository. The public policy is in the root [`SECURITY.md`](../SECURITY.md). Do not report vulnerabilities in
+public issues or pull requests.
 
 Expected handling once a channel exists (proposed):
 

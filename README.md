@@ -1,9 +1,9 @@
 # EvalForge
 
-[![CI](https://github.com/ronith012/evalforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ronith012/evalforge/actions/workflows/ci.yml)
+[![CI](https://github.com/yellowbadge/evalforge/actions/workflows/ci.yml/badge.svg)](https://github.com/yellowbadge/evalforge/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-informational.svg)
-![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-orange.svg)
+![Status: 0.1.0a1 release candidate, not published](https://img.shields.io/badge/status-0.1.0a1%20candidate%2C%20unpublished-orange.svg)
 
 **EvalForge** runs a Python function (the *target*) over a set of cases, checks each output with evaluators, stores the
 run on disk, and compares runs to find regressions. It is local-first, has **no third-party runtime dependencies**, and
@@ -25,7 +25,7 @@ makes **no network calls**.
 Requirements: Python 3.11, 3.12 or 3.13, and [uv](https://docs.astral.sh/uv/) for development.
 
 ```sh
-git clone https://github.com/ronith012/evalforge.git
+git clone https://github.com/yellowbadge/evalforge.git
 cd evalforge/examples/quickstart        # synthetic example; copy the folder elsewhere before running in place
 uv run --project ../.. evalforge config validate
 uv run --project ../.. evalforge dataset validate dataset.jsonl
@@ -90,7 +90,18 @@ Design, requirements, and decisions are in [`docs/`](docs/), starting with [`doc
 - **Timeouts are best-effort.** A timed-out target is recorded as an error, but the call is not stopped.
 - **Redaction is heuristic.** It removes common credential formats. It does not guarantee that sensitive text is removed.
 - **Artifacts can be changed** by anyone who can write to them. The hashes detect accidental or careless changes only.
-- **Regular expressions can be slow.** Nested repeats are refused; other slow patterns are not detected.
+- **Regular expressions run in a child process with a 1-second deadline.** The child runs with your privileges and is
+  not a sandbox. The deadline does not cover child start-up or the kill step, which adds up to about six seconds. Nested
+  repeats are refused at configuration.
+- **Dataset size is capped by total JSON nodes.** A dataset may contain at most 1,500,000 JSON nodes (values, keys and
+  containers). This is a complexity limit, not a memory guarantee. At 15 nodes per case or fewer, the cap allows 100,000
+  cases. At about 87 nodes per case it allows about 17,000. The highest measured accepted shape peaked at 424.2 MiB,
+  below the 512 MiB benchmark target.
+- **Run artifacts can contain sensitive data**, depending on the `io_mode` you choose. Read
+  [`docs/DATA_HANDLING.md`](docs/DATA_HANDLING.md) before storing sensitive cases.
+- **Results are not safety or correctness certifications.** The footer on each report says so.
+- **Not published.** Version 0.1.0a1 is a release candidate. It has no package-index release, and its name is not cleared
+  (see [`docs/NAME_CLEARANCE_CHECKLIST.md`](docs/NAME_CLEARANCE_CHECKLIST.md)).
 
 Full details: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`docs/SECURITY.md`](docs/SECURITY.md),
 [`docs/RESIDUAL_RISK_ACCEPTANCE.md`](docs/RESIDUAL_RISK_ACCEPTANCE.md). To report a vulnerability, see
@@ -109,11 +120,12 @@ Known gaps are listed in [`CHANGELOG.md`](CHANGELOG.md) and in the milestone rec
 
 ## Name
 
-The project is **EvalForge**. The planned distribution name is **`regressionforge`** (proposed 2026-11-08). The name is
-free on PyPI at the time of the check, but the trademark and index checks are not complete, so nothing is published yet.
-The import name and the `evalforge` command stay the same. The name `evalforge` is already used on PyPI, which is why
-the distribution name changed. See [`docs/TOOLING_VERIFICATION.md`](docs/TOOLING_VERIFICATION.md) and
-[`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) (OD-10).
+The project is **EvalForge**. The owner confirmed this name on 2027-01-01. The planned distribution name is
+**`regressionforge`** (proposed 2026-11-08). The name is free on PyPI at the time of the check, but no trademark or index
+clearance has been performed for EvalForge, and no clearance is claimed. The import name and the `evalforge` command stay
+the same. The name `evalforge` is already used on PyPI and npm by a different project, so the two cannot be installed
+side by side. Nothing is published to an index. See [`docs/NAME_CLEARANCE_CHECKLIST.md`](docs/NAME_CLEARANCE_CHECKLIST.md),
+[`docs/TOOLING_VERIFICATION.md`](docs/TOOLING_VERIFICATION.md) and [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) (OD-10).
 
 ## Development
 

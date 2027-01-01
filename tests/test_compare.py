@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Run comparison (TEST_STRATEGY §4.7: TST-CM-001 to TST-CM-022, the Milestone 9 subset).
 

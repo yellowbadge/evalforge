@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Dataset loading and validation (TEST_STRATEGY §4.1, §4.2, §4.8 subset)."""
 
@@ -246,6 +246,16 @@ def test_file_size_at_the_limit_is_accepted_and_one_byte_over_is_rejected() -> N
     assert info.value.code == "DATASET_LIMIT_EXCEEDED"
 
 
+def test_load_dataset_accepts_a_file_exactly_at_the_size_limit(tmp_path: Path) -> None:
+    record = b'{"id": "a", "input": {}}\n'
+    path = tmp_path / "at_limit.jsonl"
+    path.write_bytes(record)
+    assert load_dataset(path, lim=DatasetLimits(max_bytes=len(record))).case_count == 1
+    with pytest.raises(DatasetValidationError) as info:
+        load_dataset(path, lim=DatasetLimits(max_bytes=len(record) - 1))
+    assert info.value.code == "DATASET_LIMIT_EXCEEDED"
+
+
 def test_load_dataset_enforces_the_size_limit_before_parsing(tmp_path: Path) -> None:
     path = tmp_path / "big.jsonl"
     path.write_bytes(SMALL.read_bytes())
@@ -407,3 +417,113 @@ def test_warnings_do_not_affect_equality() -> None:
     plain = load_dataset(SMALL)
     assert plain.warnings == ()
     assert plain.source_label == str(SMALL)
+
+
+def test_over_case_limit_detail_is_nested_under_dataset_invalid(tmp_path: Path) -> None:
+    # The top-level code stays DATASET_INVALID; the specific limit is nested in the detail.
+    path = tmp_path / "too_many.jsonl"
+    path.write_bytes(b"".join(b'{"id": "c%d", "input": 1}\n' % i for i in range(3)))
+    with pytest.raises(DatasetValidationError) as info:
+        load_dataset(path, lim=DatasetLimits(max_cases=2))
+    assert info.value.code == "DATASET_INVALID"
+    assert [e.code for e in info.value.errors] == ["DATASET_LIMIT_EXCEEDED"]
+    assert info.value.errors[0].line == 3
+
+
+def test_over_depth_json_detail_is_nested_under_dataset_invalid(tmp_path: Path) -> None:
+    deep = "[" * 4 + "1" + "]" * 4
+    path = tmp_path / "deep.json"
+    path.write_text('[{"id": "a", "input": ' + deep + "}]", encoding="utf-8")
+    with pytest.raises(DatasetValidationError) as info:
+        load_dataset(path, lim=DatasetLimits(max_depth=3))
+    assert info.value.code == "DATASET_INVALID"
+    assert [e.code for e in info.value.errors] == ["DATASET_LIMIT_EXCEEDED"]
+    assert "nesting exceeds 3 levels" in info.value.errors[0].message
+
+
+# TRD-223 node budget ----------------------------------------------------------------------------
+
+from evalforge.datasets import _prescan  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ('{"a": 1}', (1, 3)),  # object, key, value
+        ('[1, "x", {"k": null}]', (2, 6)),  # array, 1, "x", object, key "k", null
+        ('["a\\"}]", 2]', (1, 3)),  # escaped quote does not end the string; ] inside string ignored
+        ('["[{,:"]', (1, 2)),  # structural characters inside a string are not nodes
+        ('{"a": [[]]}', (3, 4)),  # object, key, two arrays
+        ("   ", (0, 0)),
+    ],
+)
+def test_prescan_counts_containers_keys_strings_and_literals(
+    text: str, expected: tuple[int, int]
+) -> None:
+    assert _prescan(text) == expected
+
+
+JSON_DOC = b'[{"id": "a", "input": 1}]'  # 6 nodes: array, object, key, "a", key, 1
+JSONL_RECORD = b'{"id": "a", "input": 1}\n'  # 5 nodes per record
+
+
+def test_json_budget_exact_limit_is_accepted_and_one_over_is_rejected() -> None:
+    assert parse_dataset_bytes(JSON_DOC, fmt="json", lim=DatasetLimits(max_nodes=6)).case_count == 1
+    with pytest.raises(DatasetValidationError) as info:
+        parse_dataset_bytes(JSON_DOC, fmt="json", lim=DatasetLimits(max_nodes=5))
+    assert info.value.code == "DATASET_INVALID"
+    assert [e.code for e in info.value.errors] == ["DATASET_LIMIT_EXCEEDED"]
+
+
+def test_jsonl_budget_counts_across_lines_and_stops_at_the_crossing_line() -> None:
+    data = (
+        b'{"id": "a", "input": 1}\n{"id": "b", "input": 1}\n{"id": "c", "input": 1}\n'  # 15 nodes
+    )
+    assert parse_dataset_bytes(data, fmt="jsonl", lim=DatasetLimits(max_nodes=15)).case_count == 3
+    with pytest.raises(DatasetValidationError) as info:
+        parse_dataset_bytes(data, fmt="jsonl", lim=DatasetLimits(max_nodes=14))
+    assert [e.code for e in info.value.errors] == ["DATASET_LIMIT_EXCEEDED"]
+    assert info.value.errors[0].line == 3  # lines 1 and 2 fit (10 nodes); line 3 would reach 15
+
+
+def test_budget_applies_to_load_dataset_and_the_in_memory_api_alike(tmp_path: Path) -> None:
+    path = tmp_path / "budget.json"
+    path.write_bytes(JSON_DOC)
+    lim = DatasetLimits(max_nodes=5)
+    with pytest.raises(DatasetValidationError) as from_file:
+        load_dataset(path, lim=lim)
+    with pytest.raises(DatasetValidationError) as in_memory:
+        parse_dataset_bytes(JSON_DOC, fmt="json", lim=lim)
+    assert [e.code for e in from_file.value.errors] == [e.code for e in in_memory.value.errors]
+
+
+def test_escaped_delimiters_do_not_inflate_the_node_count() -> None:
+    # Array, object, key "id", "a", key "input", string with an escaped quote and delimiters = 6.
+    data = b'[{"id": "a", "input": "x\\"],{[ }"}]'
+    assert parse_dataset_bytes(data, fmt="json", lim=DatasetLimits(max_nodes=6)).case_count == 1
+    with pytest.raises(DatasetValidationError) as info:
+        parse_dataset_bytes(data, fmt="json", lim=DatasetLimits(max_nodes=5))
+    assert [e.code for e in info.value.errors] == ["DATASET_LIMIT_EXCEEDED"]
+
+
+def test_malformed_small_json_still_reports_the_syntax_error_not_the_budget() -> None:
+    with pytest.raises(DatasetValidationError) as info:
+        parse_dataset_bytes(
+            b'[{"id": "a", "input": 1', fmt="json", lim=DatasetLimits(max_nodes=100)
+        )
+    assert info.value.code == "DATASET_INVALID"
+    assert info.value.errors[0].code == "DATASET_INVALID"
+
+
+def test_unterminated_string_is_not_counted_as_a_budget_breach_for_small_input() -> None:
+    with pytest.raises(DatasetValidationError) as info:
+        parse_dataset_bytes(b'[{"id": "a', fmt="json", lim=DatasetLimits(max_nodes=100))
+    assert all(e.code != "DATASET_LIMIT_EXCEEDED" for e in info.value.errors)
+
+
+def test_default_budget_accepts_ordinary_datasets_from_the_examples() -> None:
+    root = Path(__file__).resolve().parents[1] / "examples" / "quickstart"
+    dataset_files = sorted(root.glob("*.jsonl")) + sorted(root.glob("*.json"))
+    assert dataset_files, "the quickstart example must contain a dataset"
+    for path in dataset_files:
+        assert load_dataset(path).case_count > 0

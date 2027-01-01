@@ -15,7 +15,7 @@ Two gates (G-1, G-2) are listed in §3 and are not counted as decisions.
 
 | ID | Decision | Approved position | Where applied |
 |---|---|---|---|
-| OD-01 | Copyright holder, licence, notices | Copyright holder **Bodepudi Ronith**. Licence **Apache-2.0**. A `NOTICE` file and a short header in each source file. Copyright notices use the **actual initial publication year**. | TRD-011; IMPLEMENTATION_PLAN M1; RELEASE_CHECKLIST §2; PRD-NF-012 |
+| OD-01 | Copyright holder, licence, notices | Copyright holder **Bodepudi Ronith**. Licence **Apache-2.0**. A `NOTICE` file and a short header in each source file. Copyright notices use the **actual initial publication year**. **Resolved 2027-01-01:** year 2026 (first commit dated 2026-10-27); placeholder replaced in all tracked headers and `NOTICE`. | TRD-011; IMPLEMENTATION_PLAN M1; RELEASE_CHECKLIST §2; PRD-NF-012 |
 | OD-02 | Python support | **3.11, 3.12, and 3.13** initially, with **all three tested in CI**. | TRD-001; TRD-237; PRD-NF-005; PRD A-01; TEST_STRATEGY §8 |
 | OD-03 | CLI, build backend, development tooling | CLI **argparse**. Build backend **Hatchling**. Development environment management and lock-file generation **uv**. | TRD §3.2, TRD-010, TRD-020, TRD-165; ARCHITECTURE AD-012; IMPLEMENTATION_PLAN M1 |
 | OD-04 | Configuration file format | **TOML** (`evalforge.toml`). | TRD-180; ARCHITECTURE AD-007; DATA_MODELS §4 |
@@ -28,7 +28,7 @@ Two gates (G-1, G-2) are listed in §3 and are not counted as decisions.
 
 | ID | Decision | Approved position | Conditions |
 |---|---|---|---|
-| OD-10 | Package name | **"EvalForge" may be used as a provisional local package name.** | **Publication is blocked** until package-index availability and trademark checks have been completed. These checks have **not** been run. See G-2. |
+| OD-10 | Package name | **Owner decision, 2027-01-01: "EvalForge" is the project name.** No clearance has been performed. The `evalforge` import and CLI conflict with a published PyPI and npm package of the same name; see `docs/NAME_CLEARANCE_CHECKLIST.md`. | **Publication is blocked** until counsel clears the name and package-index checks are run for EvalForge (G-2). These checks have **not** been run for EvalForge. |
 
 Notes on approved items:
 
@@ -55,10 +55,10 @@ Notes on approved items:
 | OD-13 | ERROR in pass-rate denominator; FAIL → ERROR gating | Approved 2026-10-30 (owner) | ERROR counted; FAIL → ERROR is `changed`, not regression, unless configured | No | M9 |
 | OD-14 | Model-based evaluators | Open | Defer past MVP | No | Post-MVP |
 | OD-16 | User research | Open | Small study before release; no figures assumed | No | M16 |
-| OD-17 | Governance: maintainers, code of conduct, release review | Open | Maintainer names needed; code of conduct text to be verified before inclusion | No | M15 |
+| OD-17 | Governance: maintainers, code of conduct, release review | **Resolved 2027-01-01 (owner)** | Owner approved ronithbodepudi34@gmail.com as the public conduct-reporting contact, in `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`. This is the only approved new public email disclosure. | No | M15 |
 | OD-18 | Report footer wording | **Approved 2026-10-27** | Footer text as in EVALUATION_METHODOLOGY §12 (footer.py) | No | Done (M8) |
 | OD-19 | CI annotations (SARIF etc.) | Open | Defer past MVP | No | Post-MVP |
-| OD-20 | Vulnerability reporting channel | Open | Private channel the owner controls. No address published. | No | M15 |
+| OD-20 | Vulnerability reporting channel | **Resolved 2027-01-01 (owner)** | GitHub private vulnerability reporting (Security Advisories), enabled and verified with `enabled: true`. No security email address is published. | No | M15 |
 | OD-21 | Redaction of exception messages | Approved 2026-10-30 (owner) | Apply the heuristic; document misses | No | M7 |
 | OD-22 | Run-directory permissions | Approved 2026-10-30 (owner) | Owner-only on POSIX; Windows ACLs documented | No | M7 |
 | OD-23 | CI example uploads `cases.jsonl` | Open | No | No | M15 |
@@ -135,7 +135,7 @@ decisions, the alternatives are the ones the owner did not choose.
 | OD-17 | Single maintainer; community governance model | Release safety; contributor expectations | CONTRIBUTING and code of conduct needed (M15) |
 | OD-18 | No footer; shorter footer | Overclaiming risk (THR-019) | Golden-output tests depend on wording |
 | OD-19 | GitHub annotations in M11; SARIF | Scope control | CI reads text or JSON output |
-| OD-20 | Personal email address in repository files; no channel | SECURITY §3 requires a channel before public release | Must exist before release (M15) |
+| OD-20 | Vulnerability channel | SECURITY §3 requires a channel before public release | Satisfied 2027-01-01: PVR enabled (verified) |
 | OD-21 | Store unredacted with a warning; store type name only | Messages needed for debugging; type-only reduces usefulness | RR-05 residual; TST-RD-003 |
 | OD-22 | Process umask default | Run directories may hold sensitive content | Team sharing needs an explicit group setup (documented) |
 | OD-23 | Yes, with a warning | DATA_HANDLING §10 | Debugging in CI needs an `io_mode` change |

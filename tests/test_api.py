@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Python API and command-line parity (TEST_STRATEGY TST-CLI; CLI_SPECIFICATION §1.2).
 
@@ -161,7 +161,7 @@ def test_api_export_refuses_io_for_a_comparison_file(tmp_path: Path) -> None:
 def test_package_exports_the_public_operations() -> None:
     for name in evalforge.__all__:
         assert hasattr(evalforge, name), name
-    assert evalforge.__version__ == "0.0.0.dev0"
+    assert evalforge.__version__ == "0.1.0a1"
 
 
 def test_compare_text_matches_the_shared_renderer(

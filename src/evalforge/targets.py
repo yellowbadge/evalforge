@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Target interface and invocation (TRD §5.2; PRD-F-005 to PRD-F-007, PRD-F-028).
 

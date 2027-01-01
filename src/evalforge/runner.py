@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """The evaluation runner (TRD §6; EXECUTION_PLAN §3; DATA_MODELS §7, §9).
 

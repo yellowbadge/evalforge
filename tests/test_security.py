@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Security verification (TEST_STRATEGY §4.8, TST-SEC-001 to TST-SEC-018).
 
@@ -40,7 +40,9 @@ from evalforge.store import acquire_lock
 SRC: Final = Path(__file__).resolve().parent.parent / "src" / "evalforge"
 SECRET: Final = "sk-" + "TEST" + "0123456789abcdefXYZ"
 FORBIDDEN_CALLS: Final = frozenset({"eval", "exec"})
-FORBIDDEN_IMPORTS: Final = frozenset({"pickle", "shelve", "marshal", "yaml", "subprocess"})
+FORBIDDEN_IMPORTS: Final = frozenset({"pickle", "shelve", "marshal", "yaml"})
+# RR-03 decision: only the regex guard may start a child process (docs/REGEX_REVIEW.md).
+SUBPROCESS_ALLOWED_IN: Final = frozenset({"regex_guard.py"})
 NETWORK_MODULES: Final = frozenset(
     {"socket", "http", "urllib", "ftplib", "smtplib", "ssl", "xmlrpc", "telnetlib", "requests"}
 )
@@ -101,6 +103,19 @@ def test_no_unsafe_deserialisation_or_process_modules_in_source() -> None:  # TS
         for name in _imported_top_levels(tree) & FORBIDDEN_IMPORTS:
             found.append(f"{path.name} imports {name}")
     assert found == []
+
+
+def test_subprocess_is_confined_to_the_regex_guard_and_never_uses_a_shell() -> None:  # TST-SEC-003b
+    users = sorted(
+        path.name for path, tree in _parsed() if "subprocess" in _imported_top_levels(tree)
+    )
+    assert users == sorted(SUBPROCESS_ALLOWED_IN)
+    for path, tree in _parsed():
+        for node in ast.walk(tree):
+            if isinstance(node, ast.keyword) and node.arg == "shell":
+                assert not (isinstance(node.value, ast.Constant) and node.value.value is True), (
+                    path.name
+                )
 
 
 def test_core_imports_only_the_standard_library_and_itself() -> None:  # TST-SEC-005

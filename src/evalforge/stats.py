@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Summary statistics (EVALUATION_METHODOLOGY §7; TRD §8.3, DATA_MODELS §10).
 

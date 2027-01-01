@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """The six built-in deterministic evaluators (TRD §5.5; EVALUATION_METHODOLOGY §4).
 
@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import ClassVar, Final, cast
 
+from evalforge import regex_guard
 from evalforge.canon import JSONValue, canonical_json
 from evalforge.evaluators.base import make_result
 from evalforge.models import Case, EvaluatorResult
@@ -291,7 +292,25 @@ class RuleBased(_Builtin):
                     {"rule": "not_contains"},
                 )
         for pattern in self.compiled:
-            if pattern.search(output) is None:
+            # RR-03: the match runs in a child process with a deadline (regex_guard).
+            outcome = regex_guard.search(pattern.pattern, output)
+            if outcome.kind is regex_guard.SearchKind.TIMEOUT:
+                return make_result(
+                    self.name,
+                    Status.ERROR,
+                    "EVALUATOR_EXCEPTION",
+                    "The regular-expression rule did not finish within the time limit.",
+                    {"regex_timeout": True},
+                )
+            if outcome.kind is regex_guard.SearchKind.FAILED:
+                return make_result(
+                    self.name,
+                    Status.ERROR,
+                    "EVALUATOR_EXCEPTION",
+                    "The regular-expression rule could not be evaluated.",
+                    {"regex_worker_failed": True},
+                )
+            if outcome.kind is regex_guard.SearchKind.NO_MATCH:
                 return make_result(
                     self.name,
                     Status.FAIL,
