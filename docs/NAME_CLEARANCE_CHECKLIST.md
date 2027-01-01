@@ -41,11 +41,11 @@ homepage `heManKuMAR6/evalforge`). Any name that keeps `evalforge` for the impor
 
 | # | Register | Search terms | Result | Date | Checked by |
 |---|---|---|---|---|---|
-| C1 | USPTO | BRINDLEX and close spellings | **Not completed.** The interactive USPTO search was not run. A web search found no BRINDLEX record. Closest marks from third-party trademark sites, not verified against USPTO records: **BRANDLEX** (serial 98241779; Class 42 website design services; application pending; final refusal 2024-08, reconsideration requested 2024-11). **BRILEX** (registration 5658563; a third-party site lists it as cancelled 2025-08-08) | 2027-01-01 | Claude (web search only) |
-| C2 | WIPO Global Brand Database | BRINDLEX, all classes | **Not completed.** Interactive register; not queried | n/a | n/a |
-| C3 | EUIPO eSearch plus | BRINDLEX, classes 9 and 42 | **Not completed** | n/a | n/a |
-| C4 | UK IPO search | BRINDLEX | **Not completed.** A web search returned UK journal entries that do not match BRINDLEX | n/a | n/a |
-| C5 | India (ipindia public search) | BRINDLEX, classes 9 and 42 | **Not completed** | n/a | n/a |
+| C1 | USPTO | BRINDLEX and close spellings | **Not completed.** `tmsearch.uspto.gov` answers HTTP 200 but its search is a JavaScript application, so no records were retrieved. A web search restricted to USPTO, WIPO, EUIPO, UK IPO and India domains and Justia (2027-01-01) found no BRINDLEX record. A web search found no BRINDLEX record. Closest marks from third-party trademark sites, not verified against USPTO records: **BRANDLEX** (serial 98241779; Class 42 website design services; application pending; final refusal 2024-08, reconsideration requested 2024-11). **BRILEX** (registration 5658563; a third-party site lists it as cancelled 2025-08-08) | 2027-01-01 | Claude (web search only) |
+| C2 | WIPO Global Brand Database | BRINDLEX, all classes | **Not completed.** `www3.wipo.int/branddb/en/` answers HTTP 301 and the search is an interactive application. No results retrieved | 2027-01-01 | Claude (automated probe) |
+| C3 | EUIPO eSearch plus | BRINDLEX, classes 9 and 42 | **Not completed.** `euipo.europa.eu/eSearch/` did not respond to an automated request | 2027-01-01 | Claude (automated probe) |
+| C4 | UK IPO search | BRINDLEX | **Not completed.** `trademarks.ipo.gov.uk` answered HTTP 403 to an automated request | 2027-01-01 | Claude (automated probe) |
+| C5 | India (ipindia public search) | BRINDLEX, classes 9 and 42 | **Not completed.** The public search page loads (HTTP 200) but its results are JavaScript-driven. No results retrieved | 2027-01-01 | Claude (automated probe) |
 | C6 | Common-law use: web, GitHub, app stores | exact and near matches | No exact BRINDLEX company, product or repository found. Near matches only: Brillex (G2 listing, data management), Brandix Soft (UK software firm), GEDEX by Brindys Software (legal case management), a GitLab project `brotlex`. Web search coverage is limited | 2027-01-01 | Claude (web search only) |
 
 Earlier evidence (2026-12-31, WIPO and Alexandria tooling): WIPO returned zero records for BRINDLEX in IN, US, EM and WO
@@ -71,8 +71,10 @@ at that time. That result was not repeated on 2027-01-01 and is not relied on he
 
 ## Unresolved items (as of 2027-01-01)
 
-1. C2 to C5: the WIPO, EUIPO, UK IPO and India registers have not been searched. The USPTO search (C1) has not been run
-   directly. Run these on the owner's instruction, or ask counsel to run them.
+1. C1 to C5: none of the five official registers has been searched with results. Their search pages are interactive, and
+   the EUIPO and UK IPO hosts did not respond to automated requests. The owner or counsel must run these searches and
+   record the date, query and result count in this table. Required queries: `BRINDLEX`, `BRINDLEY`, `BRINLEX`,
+   `BRANDLEX` (for the pending application), and phonetic variants, in classes 9, 42 and 35.
 2. C1: confirm the BRANDLEX application and the BRILEX status in the USPTO record. A third-party site is not an authority.
 3. B1 to B3 on Linux and Windows, and apt and winget: not checked.
 4. D1: domain availability not checked.
@@ -82,4 +84,7 @@ at that time. That result was not repeated on 2027-01-01 and is not relied on he
 ## Gate
 
 G-2 remains blocked until section E is complete. Publication, renaming the repository, and PyPI upload are all
-downstream of G-2. The rename plan is in [`docs/RENAME_PLAN.md`](RENAME_PLAN.md). It is not executed.
+downstream of G-2. The rename plan is in [`docs/RENAME_PLAN.md`](RENAME_PLAN.md). It is not executed. A candidate rename diff for
+Brindlex was prepared outside the repository on 2027-01-01 and is not applied: `~/code/evalforge-audit/rename_brindlex_candidate_2027-01-01.patch`
+(sha256 `ef19f0f4a25727446c1d93f295dfe0780b31c3bdd31e1a0ec41f2079e283d2d6`). Historical records are excluded from it.
+It has not been tested.

@@ -11,7 +11,7 @@ be made in one reviewed change if approved.
 | Distribution name | `regressionforge` | `pyproject.toml` (`name`); wheel and sdist file names |
 | Import package | `evalforge` | `src/evalforge/` (directory and imports in `src`, `tests`, `scripts`, `examples`) |
 | CLI command | `evalforge` | `pyproject.toml` console script; every CLI example in docs and `README.md` |
-| Repository | `evalforge` | GitHub `yellowbadge/evalforge` (PR #2 host); remote `ronith012/evalforge` in the badge URL |
+| Repository | `evalforge` | GitHub `yellowbadge/evalforge` (PR #2 host); earlier badge and clone URLs pointed at `ronith012/evalforge`; corrected to `yellowbadge/evalforge` |
 | Tracked-file references | `regressionforge`: 10 files, 20 lines. `evalforge`: 113 files | Whole tree |
 
 ## 2. Collisions to resolve first

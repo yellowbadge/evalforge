@@ -1,6 +1,6 @@
 # EvalForge
 
-[![CI](https://github.com/ronith012/evalforge/actions/workflows/ci.yml/badge.svg)](https://github.com/ronith012/evalforge/actions/workflows/ci.yml)
+[![CI](https://github.com/yellowbadge/evalforge/actions/workflows/ci.yml/badge.svg)](https://github.com/yellowbadge/evalforge/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 ![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-informational.svg)
 ![Status: 0.1.0a1 release candidate, not published](https://img.shields.io/badge/status-0.1.0a1%20candidate%2C%20unpublished-orange.svg)
@@ -25,7 +25,7 @@ makes **no network calls**.
 Requirements: Python 3.11, 3.12 or 3.13, and [uv](https://docs.astral.sh/uv/) for development.
 
 ```sh
-git clone https://github.com/ronith012/evalforge.git
+git clone https://github.com/yellowbadge/evalforge.git
 cd evalforge/examples/quickstart        # synthetic example; copy the folder elsewhere before running in place
 uv run --project ../.. evalforge config validate
 uv run --project ../.. evalforge dataset validate dataset.jsonl

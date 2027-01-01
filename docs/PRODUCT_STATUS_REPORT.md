@@ -106,7 +106,7 @@ Engineering items:
 
 1. **Clone and run locally** (the path that is verified):
    ```sh
-   git clone https://github.com/ronith012/evalforge.git
+   git clone https://github.com/yellowbadge/evalforge.git
    cd evalforge
    uv sync --locked
    uv run pytest
@@ -114,7 +114,7 @@ Engineering items:
    ```
 2. **Install as a tool from GitHub** (verified on macOS against `519e863`):
    ```sh
-   uvx --from "git+https://github.com/ronith012/evalforge" evalforge --version
+   uvx --from "git+https://github.com/yellowbadge/evalforge" evalforge --version
    ```
 3. **Read the documentation** on GitHub: README, `docs/CLI_REFERENCE.md`, `docs/API_REFERENCE.md`,
    `docs/SECURITY_VERIFICATION_MATRIX.md`, `docs/TRACEABILITY.md`.
