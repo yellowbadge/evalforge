@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Logging behaviour (TRD-190 to TRD-194; PRD-NF-011; CLI_SPECIFICATION §1.1).
 

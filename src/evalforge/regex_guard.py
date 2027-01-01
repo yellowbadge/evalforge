@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Bounded execution for the regular-expression rule (RR-03; docs/REGEX_REVIEW.md option 2).
 

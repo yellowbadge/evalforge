@@ -3,6 +3,16 @@
 Status: **Recommended, not configured.** This document does not change repository settings. The owner decides the
 reporting channel (OD-20) and the maintainer contact (OD-17). No email address is written here.
 
+Verified 2027-01-01 with a read-only GitHub API request (`repos/yellowbadge/evalforge/private-vulnerability-reporting`):
+the response is `{"enabled": false}`. Owner actions still open, in order:
+
+1. Enable private vulnerability reporting (repository **Settings → Code security → Private vulnerability reporting**).
+   Owner action only. Not done by Claude.
+2. Re-run the read-only check above and record the result.
+3. Owner confirms the wording in `SECURITY.md`. Until then, `SECURITY.md` says no channel is configured.
+4. Owner chooses the maintainer contact for conduct matters (OD-17): a role address, or PVR only. No address has been
+   chosen or written into any file.
+
 ## Recommendation
 
 Use GitHub private vulnerability reporting (PVR) as the single reporting channel for this repository. It keeps reports

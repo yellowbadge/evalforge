@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Check the contents of the built sdist and wheel (TST-E2E-005; PRD-NF-012; TRD-011).
 

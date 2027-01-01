@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Clean install of one built artifact, then offline demos and the installed-package tests (sdist).
 

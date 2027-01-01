@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Wilson interval and nearest-rank percentiles (TEST_STRATEGY §4.6, TST-ST-001 to TST-ST-007).
 

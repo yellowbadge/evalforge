@@ -15,7 +15,7 @@ Two gates (G-1, G-2) are listed in §3 and are not counted as decisions.
 
 | ID | Decision | Approved position | Where applied |
 |---|---|---|---|
-| OD-01 | Copyright holder, licence, notices | Copyright holder **Bodepudi Ronith**. Licence **Apache-2.0**. A `NOTICE` file and a short header in each source file. Copyright notices use the **actual initial publication year**. | TRD-011; IMPLEMENTATION_PLAN M1; RELEASE_CHECKLIST §2; PRD-NF-012 |
+| OD-01 | Copyright holder, licence, notices | Copyright holder **Bodepudi Ronith**. Licence **Apache-2.0**. A `NOTICE` file and a short header in each source file. Copyright notices use the **actual initial publication year**. **Resolved 2027-01-01:** year 2026 (first commit dated 2026-10-27); placeholder replaced in all tracked headers and `NOTICE`. | TRD-011; IMPLEMENTATION_PLAN M1; RELEASE_CHECKLIST §2; PRD-NF-012 |
 | OD-02 | Python support | **3.11, 3.12, and 3.13** initially, with **all three tested in CI**. | TRD-001; TRD-237; PRD-NF-005; PRD A-01; TEST_STRATEGY §8 |
 | OD-03 | CLI, build backend, development tooling | CLI **argparse**. Build backend **Hatchling**. Development environment management and lock-file generation **uv**. | TRD §3.2, TRD-010, TRD-020, TRD-165; ARCHITECTURE AD-012; IMPLEMENTATION_PLAN M1 |
 | OD-04 | Configuration file format | **TOML** (`evalforge.toml`). | TRD-180; ARCHITECTURE AD-007; DATA_MODELS §4 |

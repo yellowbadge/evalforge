@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 # index checks) is complete. The import name and the console command remain "evalforge"; the PyPI name
 # "evalforge" is already in use (see docs/TOOLING_VERIFICATION.md).
 name = "regressionforge"
-version = "0.0.0.dev0"
+version = "0.1.0a1"
 description = "Open-source, model-agnostic framework for AI evaluation and regression testing (pre-alpha)."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

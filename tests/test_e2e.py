@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """End-to-end tests (TEST_STRATEGY §4.9: TST-E2E-001 and TST-E2E-002).
 

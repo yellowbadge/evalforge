@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Tests that tie technical requirements (TRD §3 to §11) to behaviour; see docs/TRACEABILITY.md.
 

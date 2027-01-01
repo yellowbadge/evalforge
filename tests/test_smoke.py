@@ -1,4 +1,4 @@
-# Copyright YEAR_OF_INITIAL_PUBLICATION Bodepudi Ronith
+# Copyright 2026 Bodepudi Ronith
 # SPDX-License-Identifier: Apache-2.0
 """Smoke tests for the package and its public names."""
 
@@ -6,7 +6,7 @@ import evalforge
 
 
 def test_package_imports_and_reports_version() -> None:
-    assert evalforge.__version__ == "0.0.0.dev0"
+    assert evalforge.__version__ == "0.1.0a1"
 
 
 def test_public_names_are_declared() -> None:
