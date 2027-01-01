@@ -1,7 +1,7 @@
 # Code of Conduct
 
-Status: **Text adopted from the Contributor Covenant 2.1. The enforcement contact is not yet set (OD-17).**
-Do not publish the project until the placeholder is replaced.
+Status: **Text adopted from the Contributor Covenant 2.1. The enforcement contact was approved by the project owner on
+2027-01-01 (OD-17).**
 
 ## Our Pledge
 
@@ -39,7 +39,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [OWNER TO PROVIDE: enforcement contact, OD-17]. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by email at ronithbodepudi34@gmail.com. Use the subject line "EvalForge conduct report". The project owner is currently the only community leader. Security vulnerabilities do not belong here; report them as described in [SECURITY.md](SECURITY.md). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

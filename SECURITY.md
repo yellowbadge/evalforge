@@ -1,18 +1,18 @@
 # Security Policy
 
-Status: **Version 0.1.0a1 is a release candidate. It is not published.** Private vulnerability reporting is **not
-enabled** on the repository (checked 2027-01-01: the GitHub API reports `enabled: false`). The owner must enable it and
-confirm this section before publication (OD-20). Until then there is no confirmed private reporting channel.
+Status: **GitHub source alpha, version 0.1.0a1. Not published to any package index.** Private vulnerability reporting is
+**enabled** on the repository (verified 2027-01-01: the GitHub API reports `enabled: true`).
 
 ## Reporting a vulnerability
 
-Do **not** open a public issue for a security problem, and do not publish details anywhere.
+Report privately. Do **not** open a public issue, pull request or discussion for a security problem, and do not publish
+details anywhere.
 
-- **Current channel:** none is configured. Report privately only through a channel the project owner has confirmed to
-  you directly.
-- **Planned channel (not active):** GitHub private vulnerability reporting, reached from the repository's **Security**
-  tab through **Report a vulnerability**. This text changes to name it only after the owner enables it and confirms it.
-- **Dedicated contact address:** none exists. The owner has not chosen one, and none is published here.
+1. Open the repository's **Security** tab.
+2. Choose **Report a vulnerability**.
+
+This is GitHub private vulnerability reporting. Your report is a private GitHub Security Advisory, visible to you and to
+the repository maintainers. No email address is used for security reports.
 
 When you report, include:
 
@@ -21,6 +21,9 @@ When you report, include:
 - what you expected and what happened.
 
 Do not include real evaluation data, credentials, or run directories from a private project.
+
+Conduct concerns (harassment or other unacceptable behaviour, not security issues) go to the contact in
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Residual limitations in 0.1.0a1
 
@@ -44,11 +47,12 @@ These limitations are accepted for the local-first alpha. The owner's decisions 
   sensitive text is removed.
 - **Sensitive data in runs (RR-06).** Run artifacts can contain case inputs and outputs, depending on the `io_mode`
   chosen. Review [`docs/DATA_HANDLING.md`](docs/DATA_HANDLING.md) before storing sensitive data.
-- **Overclaiming (RR-07).** Results from the configured evaluators do not establish that a system is safe or correct.
+- **Overclaiming (RR-07).** Results from the configured evaluators do not show that a system meets any safety or
+  correctness requirement beyond those checks.
 - **Dependencies (RR-08).** EvalForge has no runtime dependencies. Development tools are audited in CI with pip-audit.
   The audit must be run again before each release.
 
 ## Supported versions
 
-No release has been published. Version 0.1.0a1 is a release candidate. Only the main development branch is maintained
-before publication.
+Version 0.1.0a1 is the only alpha release. It is supported on a best-effort basis. There is no compatibility promise
+before a stable release. Security fixes are made on the main branch.

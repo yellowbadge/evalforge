@@ -2,8 +2,8 @@
 
 Status: **Accepted for the local-first alpha (0.1.0a1), recorded 2027-01-01 at the owner's direction.** Each row in the
 acceptance table records the scope of that acceptance. Acceptance does not remove a risk, and it does not clear the
-release gates that remain open: name clearance (G-2), private vulnerability reporting (OD-20) and the maintainer contact
-(OD-17). See [`docs/RELEASE_STATUS_2026-12-31.md`](RELEASE_STATUS_2026-12-31.md) and
+release gates that remain open: name clearance (G-2). Private vulnerability reporting (OD-20) was enabled and the conduct
+contact (OD-17) approved on 2027-01-01. See [`docs/RELEASE_STATUS_2026-12-31.md`](RELEASE_STATUS_2026-12-31.md) and
 [`docs/NAME_CLEARANCE_CHECKLIST.md`](NAME_CLEARANCE_CHECKLIST.md).
 
 | ID | Residual risk | Evidence today | Open items | Severity (threat model) |
@@ -33,9 +33,8 @@ other use, such as a hosted service or use with untrusted targets, is outside th
 | RR-07 | Accept | Ronith Bodepudi (owner) | 2027-01-01 | Results are not safety or correctness certifications. Footer and banned-claims scan in place. |
 | RR-08 | Accept | Ronith Bodepudi (owner) | 2027-01-01 | Audit job in CI. Re-run before each release. |
 
-Release (M16) publication remains blocked until the gates outside this table are closed: G-2 name clearance (blocked),
-private vulnerability reporting (not enabled), maintainer contact (not set), and the explicit owner approvals listed in
-`RELEASE_CHECKLIST.md` §1.
+Package-index publication remains blocked until G-2 name clearance is closed. The owner approvals in
+`RELEASE_CHECKLIST.md` §1 still apply. Private vulnerability reporting and the conduct contact are no longer open (2027-01-01).
 
 ---
 

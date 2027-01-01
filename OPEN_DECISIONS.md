@@ -55,10 +55,10 @@ Notes on approved items:
 | OD-13 | ERROR in pass-rate denominator; FAIL → ERROR gating | Approved 2026-10-30 (owner) | ERROR counted; FAIL → ERROR is `changed`, not regression, unless configured | No | M9 |
 | OD-14 | Model-based evaluators | Open | Defer past MVP | No | Post-MVP |
 | OD-16 | User research | Open | Small study before release; no figures assumed | No | M16 |
-| OD-17 | Governance: maintainers, code of conduct, release review | Open | Maintainer names needed; code of conduct text to be verified before inclusion | No | M15 |
+| OD-17 | Governance: maintainers, code of conduct, release review | **Resolved 2027-01-01 (owner)** | Owner approved ronithbodepudi34@gmail.com as the public conduct-reporting contact, in `CODE_OF_CONDUCT.md` and `CONTRIBUTING.md`. This is the only approved new public email disclosure. | No | M15 |
 | OD-18 | Report footer wording | **Approved 2026-10-27** | Footer text as in EVALUATION_METHODOLOGY §12 (footer.py) | No | Done (M8) |
 | OD-19 | CI annotations (SARIF etc.) | Open | Defer past MVP | No | Post-MVP |
-| OD-20 | Vulnerability reporting channel | Open | Private channel the owner controls. No address published. | No | M15 |
+| OD-20 | Vulnerability reporting channel | **Resolved 2027-01-01 (owner)** | GitHub private vulnerability reporting (Security Advisories), enabled and verified with `enabled: true`. No security email address is published. | No | M15 |
 | OD-21 | Redaction of exception messages | Approved 2026-10-30 (owner) | Apply the heuristic; document misses | No | M7 |
 | OD-22 | Run-directory permissions | Approved 2026-10-30 (owner) | Owner-only on POSIX; Windows ACLs documented | No | M7 |
 | OD-23 | CI example uploads `cases.jsonl` | Open | No | No | M15 |
@@ -135,7 +135,7 @@ decisions, the alternatives are the ones the owner did not choose.
 | OD-17 | Single maintainer; community governance model | Release safety; contributor expectations | CONTRIBUTING and code of conduct needed (M15) |
 | OD-18 | No footer; shorter footer | Overclaiming risk (THR-019) | Golden-output tests depend on wording |
 | OD-19 | GitHub annotations in M11; SARIF | Scope control | CI reads text or JSON output |
-| OD-20 | Personal email address in repository files; no channel | SECURITY §3 requires a channel before public release | Must exist before release (M15) |
+| OD-20 | Vulnerability channel | SECURITY §3 requires a channel before public release | Satisfied 2027-01-01: PVR enabled (verified) |
 | OD-21 | Store unredacted with a warning; store type name only | Messages needed for debugging; type-only reduces usefulness | RR-05 residual; TST-RD-003 |
 | OD-22 | Process umask default | Run directories may hold sensitive content | Team sharing needs an explicit group setup (documented) |
 | OD-23 | Yes, with a warning | DATA_HANDLING §10 | Debugging in CI needs an `io_mode` change |

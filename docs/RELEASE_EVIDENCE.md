@@ -127,8 +127,8 @@ with the missing part named.
 | Item | Status | Evidence or reason |
 |---|---|---|
 | CONTRIBUTING: DCO requirement; security rule; test requirements | Done (evidence: CONTRIBUTING.md). The enforcement method is proposed (OD-32); CI has not run it. | CONTRIBUTING.md |
-| CODE_OF_CONDUCT: text selected and attributed | Partly (evidence: Contributor Covenant 2.1, attributed. Enforcement contact is a placeholder.) | CODE_OF_CONDUCT.md; OD-17 |
-| SECURITY.md: reporting channel defined and published | Blocked (reason: the channel is not set; OD-20) | SECURITY.md |
+| CODE_OF_CONDUCT: text selected and attributed | Done 2027-01-01 (evidence: Contributor Covenant 2.1, attributed; enforcement contact approved by owner) | CODE_OF_CONDUCT.md; OD-17 |
+| SECURITY.md: reporting channel defined and published | Done 2027-01-01 (evidence: GitHub private vulnerability reporting enabled, verified `enabled: true`) | SECURITY.md; OD-20 |
 | Issue and pull-request templates | Not started (proposed; optional) | — |
 
 ## 12. Known limitations

@@ -21,18 +21,19 @@ package index (PyPI or other) is used. Publication needs the owner's explicit ap
   This release installs from its own artifacts only. Do not install it in the same environment as the other project.
 - Publication to PyPI is blocked until counsel clears the name and the open gates are closed.
 
-## Security status (no private reporting channel)
+## Security reporting
 
-- **Private vulnerability reporting is not enabled** (verified 2027-01-01 with a read-only API request: `enabled: false`).
-- **No dedicated security contact address is configured.** Do not report security problems in public issues or pull
-  requests. Until the owner confirms a channel in [`SECURITY.md`](../SECURITY.md), there is no confirmed private route.
+- **Private vulnerability reporting is enabled** (verified 2027-01-01 with a read-only API request: `enabled: true`). Report
+  through the repository's **Security** tab, then **Report a vulnerability**. Reports are private GitHub Security Advisories.
+- **No security email address is published.** Do not report security problems in public issues or pull requests.
 - [`SECURITY.md`](../SECURITY.md) lists the residual limitations. The owner's acceptance of each one is recorded in
   [`docs/RESIDUAL_RISK_ACCEPTANCE.md`](RESIDUAL_RISK_ACCEPTANCE.md).
 
-## Conduct contact (not configured)
+## Conduct contact
 
-- No owner-approved enforcement contact exists. [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) still contains the placeholder
-  for it (OD-17). Do not treat the code of conduct as enforceable through a named contact until the owner fills it in.
+- The project owner approved **ronithbodepudi34@gmail.com** as the public conduct-reporting contact on 2027-01-01 (OD-17).
+  It is set out in [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md). It is the only new public email address in this release,
+  and it is for conduct matters only. Security reports do not go to it.
 
 ## What this release does
 
@@ -88,7 +89,6 @@ Use a fresh virtual environment. Do not install another package that provides an
 ## Not in this release
 
 - No package-index publication (PyPI or other), no tag until approved, and no draft release.
-- No private vulnerability reporting channel and no dedicated security or conduct contact until the owner confirms them.
 - No process isolation, artifact signing, or sandboxing of targets.
 - No compatibility promise. This is an alpha.
 

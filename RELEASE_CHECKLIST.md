@@ -113,8 +113,8 @@ is not done.
 ## 11. Community and project files
 
 - [ ] `CONTRIBUTING.md`: how to propose changes, the spec-first workflow, test requirements, the security rule (report privately), and the DCO sign-off requirement for external contributions (OD-31). Automated DCO enforcement must be running before any external contribution is accepted (OD-31). Method is open (OD-32).
-- [ ] `CODE_OF_CONDUCT.md`: text selected and attributed (OD-17). Attribution and licence of the chosen text verified before inclusion.
-- [ ] `SECURITY.md`: reporting channel defined (OD-20) and published. No personal email in repository files unless the owner chooses it.
+- [x] `CODE_OF_CONDUCT.md`: text selected and attributed (OD-17), and the enforcement contact approved by the owner on 2027-01-01. Attribution and licence of the chosen text verified before inclusion.
+- [x] `SECURITY.md`: reporting channel defined (OD-20) and published: GitHub private vulnerability reporting, enabled and verified 2027-01-01. The only approved new public email disclosure is the conduct contact.
 - [ ] Issue templates (proposed; optional).
 - [ ] Pull request template with checklist (proposed; optional).
 
