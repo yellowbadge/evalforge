@@ -120,11 +120,12 @@ Known gaps are listed in [`CHANGELOG.md`](CHANGELOG.md) and in the milestone rec
 
 ## Name
 
-The project is **EvalForge**. The planned distribution name is **`regressionforge`** (proposed 2026-11-08). The name is
-free on PyPI at the time of the check, but the trademark and index checks are not complete, so nothing is published yet.
-The import name and the `evalforge` command stay the same. The name `evalforge` is already used on PyPI, which is why
-the distribution name changed. See [`docs/TOOLING_VERIFICATION.md`](docs/TOOLING_VERIFICATION.md) and
-[`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) (OD-10).
+The project is **EvalForge**. The owner confirmed this name on 2027-01-01. The planned distribution name is
+**`regressionforge`** (proposed 2026-11-08). The name is free on PyPI at the time of the check, but no trademark or index
+clearance has been performed for EvalForge, and no clearance is claimed. The import name and the `evalforge` command stay
+the same. The name `evalforge` is already used on PyPI and npm by a different project, so the two cannot be installed
+side by side. Nothing is published to an index. See [`docs/NAME_CLEARANCE_CHECKLIST.md`](docs/NAME_CLEARANCE_CHECKLIST.md),
+[`docs/TOOLING_VERIFICATION.md`](docs/TOOLING_VERIFICATION.md) and [`OPEN_DECISIONS.md`](OPEN_DECISIONS.md) (OD-10).
 
 ## Development
 

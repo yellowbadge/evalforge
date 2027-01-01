@@ -28,7 +28,7 @@ Two gates (G-1, G-2) are listed in §3 and are not counted as decisions.
 
 | ID | Decision | Approved position | Conditions |
 |---|---|---|---|
-| OD-10 | Package name | **"EvalForge" may be used as a provisional local package name.** | **Publication is blocked** until package-index availability and trademark checks have been completed. These checks have **not** been run. See G-2. |
+| OD-10 | Package name | **Owner decision, 2027-01-01: "EvalForge" is the project name.** No clearance has been performed. The `evalforge` import and CLI conflict with a published PyPI and npm package of the same name; see `docs/NAME_CLEARANCE_CHECKLIST.md`. | **Publication is blocked** until counsel clears the name and package-index checks are run for EvalForge (G-2). These checks have **not** been run for EvalForge. |
 
 Notes on approved items:
 

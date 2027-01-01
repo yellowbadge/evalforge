@@ -1,15 +1,27 @@
 # Name clearance checklist (G-2 gate)
 
-Status: **G-2 is blocked. Clearance is unresolved.** Brindlex is the provisional preferred candidate (decision of
-2026-12-31). The checks below were run on 2027-01-01 with free public sources only. They show that the package names
-are free and that no exact trademark record was found by the searches that could be run. They do not clear the name.
+Status: **EvalForge is the project name (owner decision, 2027-01-01). No legal or trademark clearance has been performed
+for EvalForge, and none is claimed. G-2 is not cleared, and PyPI publication stays blocked.** The Brindlex candidate
+(provisional decision of 2026-12-31) is withdrawn. Sections A to D record the Brindlex checks of 2027-01-01, which used
+free public sources only. They are kept as a record. They do not clear EvalForge, and they do not clear Brindlex.
 Counsel decides clearance. Nothing here renames the project, registers a name, or uses a paid service.
+
+## Naming conflict for EvalForge (documented 2027-01-01)
+
+- `evalforge` is a published PyPI and npm package for a different project (version 1.0.0, "Framework-agnostic LLM agent
+  evaluation harness"; GitHub `heManKuMAR6/evalforge`). This repository's import name and CLI are also `evalforge`.
+- Effect: the two projects would both provide a top-level `evalforge` module. They cannot be installed side by side in one
+  environment. A user who installs both will get a broken or overwritten import.
+- The distribution name `regressionforge` was not found on PyPI (HTTP 404, 2027-01-01). That is not a conflict with the
+  index. It is not a clearance either.
+- The owner has kept the name `evalforge` for the import and CLI, and `EvalForge` as the project name. No new naming search
+  was run for EvalForge in this update.
 
 ## Candidate
 
 | Item | Value |
 |---|---|
-| Candidate name | Brindlex (provisional) |
+| Candidate name | Brindlex (provisional, withdrawn 2027-01-01; not the project name) |
 | Distribution name (PyPI, normalised) | `brindlex` |
 | Import name | `brindlex` |
 | CLI name | `brindlex` |
@@ -62,14 +74,16 @@ at that time. That result was not repeated on 2027-01-01 and is not relied on he
 
 | Field | Value |
 |---|---|
-| Name chosen | |
-| Decision (Clear / Reject / Clear with conditions) | |
-| Conditions | |
-| Decided by | |
-| Date | |
-| Counsel consulted (yes / no / not needed) | |
+| Name chosen | EvalForge (project name). Import name and CLI stay `evalforge`; distribution stays `regressionforge` |
+| Decision (Clear / Reject / Clear with conditions) | Not a clearance decision. Retained without clearance by owner choice |
+| Conditions | No PyPI or other index publication until G-2 is cleared by counsel and OD-20 is closed. Naming conflict above is accepted for the GitHub-only alpha only |
+| Decided by | Project owner (Ronith Bodepudi) |
+| Date | 2027-01-01 |
+| Counsel consulted (yes / no / not needed) | No. Counsel review is still required before publication |
 
 ## Unresolved items (as of 2027-01-01)
+
+Items 1 to 6 apply to the withdrawn Brindlex candidate. Item 7 applies to EvalForge.
 
 1. C1 to C5: none of the five official registers has been searched with results. Their search pages are interactive, and
    the EUIPO and UK IPO hosts did not respond to automated requests. The owner or counsel must run these searches and
@@ -80,11 +94,15 @@ at that time. That result was not repeated on 2027-01-01 and is not relied on he
 4. D1: domain availability not checked.
 5. A4: no history check.
 6. Counsel review is required before any decision in section E.
+7. EvalForge: no official register (USPTO, WIPO, EUIPO, UK IPO, India) has been searched for EvalForge. Clearance for
+   EvalForge is not claimed. Counsel review and those searches are needed before any index publication. Any new search
+   is a separate owner decision.
 
 ## Gate
 
-G-2 remains blocked until section E is complete. Publication, renaming the repository, and PyPI upload are all
-downstream of G-2. The rename plan is in [`docs/RENAME_PLAN.md`](RENAME_PLAN.md). It is not executed. A candidate rename diff for
-Brindlex was prepared outside the repository on 2027-01-01 and is not applied: `~/code/evalforge-audit/rename_brindlex_candidate_2027-01-01.patch`
-(sha256 `ef19f0f4a25727446c1d93f295dfe0780b31c3bdd31e1a0ec41f2079e283d2d6`). Historical records are excluded from it.
-It has not been tested.
+G-2 is not cleared for EvalForge. PyPI publication remains blocked. The GitHub-only alpha is not an index publication and
+does not depend on a clearance result, but the naming conflict above must be accepted in writing by the owner before any
+release note or announcement uses the `evalforge` import or command as a public name. The rename plan is discarded
+([`docs/RENAME_PLAN.md`](RENAME_PLAN.md)). The Brindlex candidate patch outside the repository is not applied, is not part
+of the release, and is not tested: `~/code/evalforge-audit/rename_brindlex_candidate_2027-01-01.patch`
+(sha256 `ef19f0f4a25727446c1d93f295dfe0780b31c3bdd31e1a0ec41f2079e283d2d6`).

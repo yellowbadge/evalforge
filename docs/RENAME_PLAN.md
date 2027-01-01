@@ -1,8 +1,9 @@
-# Rename plan (prepared, not executed)
+# Rename plan (DISCARDED, not part of the release workflow)
 
-Status: **Prepared on 2027-01-01. No rename has been made, and none may be made until the owner records a cleared name
-in `docs/NAME_CLEARANCE_CHECKLIST.md` section E (gate G-2).** This file lists the work, in order, so that the rename can
-be made in one reviewed change if approved.
+Status: **Discarded on 2027-01-01 by the project owner. The project name EvalForge is final.** Nothing in this plan is
+to be executed, and it is not a step toward the 0.1.0a1 release. The distribution name (`regressionforge`), the Python
+package (`evalforge`), the CLI, the configuration files and the storage directories keep their current names. The text
+below is kept as a record of the options that were considered and of what was checked.
 
 ## 1. Current naming (verified 2027-01-01 with `git grep`)
 
